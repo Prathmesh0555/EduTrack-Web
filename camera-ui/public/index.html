@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Face Recognition Camera</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">👨‍🎓</span>
+                <h1>EduTrack Camera</h1>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Initializing...</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="videoElement" autoplay muted playsinline></video>
+                    <canvas id="captureCanvas" style="display: none;"></canvas>
+                    <div class="camera-overlay">
+                        <div class="face-detection-box" id="faceBox" style="display: none;"></div>
+                    </div>
+                </div>
+                
+                <div class="camera-controls">
+                    <button id="startCamera" class="btn btn-primary">Start Camera</button>
+                    <button id="stopCamera" class="btn btn-secondary" disabled>Stop Camera</button>
+                    <button id="captureBtn" class="btn btn-success" disabled>Capture & Recognize</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="recognition-results" id="resultsContainer">
+                    <h3>Recognition Results</h3>
+                    <div class="no-results" id="noResults">
+                        <p>No face recognition results yet</p>
+                        <p class="hint">Start the camera and capture a face to begin recognition</p>
+                    </div>
+                </div>
+
+                <div class="student-info" id="studentInfo" style="display: none;">
+                    <h3>Student Information</h3>
+                    <div class="student-card">
+                        <div class="student-avatar">
+                            <span class="avatar-icon">👤</span>
+                        </div>
+                        <div class="student-details">
+                            <h4 id="studentName">-</h4>
+                            <p><strong>Student ID:</strong> <span id="studentId">-</span></p>
+                            <p><strong>Email:</strong> <span id="studentEmail">-</span></p>
+                            <p><strong>Department:</strong> <span id="studentDepartment">-</span></p>
+                            <p><strong>Gender:</strong> <span id="studentGender">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="logs-section">
+            <h3>Activity Logs</h3>
+            <div class="logs-container" id="logsContainer">
+                <div class="log-entry">
+                    <span class="timestamp">[System]</span>
+                    <span class="message">Camera UI initialized</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
